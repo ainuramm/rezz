@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Моё портфолио</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #f4f2f5;
+      color: #2e2c31;
+      line-height: 1.5;
+    }
+    a { color: #b6789a; text-decoration: none; transition: color 0.3s; }
+    a:hover { color: #8a4f6b; }
+
+    header {
+      background: #e8e4e9;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    header img {
+      max-width: 150px;
+      border-radius: 50%;
+      border: 3px solid #b6789a;
+      margin: 15px 0;
+      opacity: 0;
+      transform: translateY(-15px);
+      animation: imgFade 1s ease-out forwards;
+    }
+    @keyframes imgFade {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    header h1 {
+      font-size: 36px;
+      color: #8a4f6b;
+      margin-bottom: 8px;
+      opacity: 0;
+      transform: translateY(-10px);
+      animation: txtFade 1s ease-out forwards 0.3s;
+    }
+    header p.subtitle {
+      font-size: 18px;
+      color: #555;
+      opacity: 0;
+      transform: translateY(-8px);
+      animation: txtFade 1s ease-out forwards 0.5s;
+    }
+    @keyframes txtFade {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: #f4f2f5;
+      padding: 12px 0;
+      text-align: center;
+      z-index: 1000;
+      border-bottom: 1px solid #ddd;
+    }
+    .navbar a {
+      margin: 0 14px;
+      font-size: 16px;
+      color: #555;
+    }
+    .navbar a:hover { color: #8a4f6b; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    section {
+      margin: 50px 0;
+      padding: 10px 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.7s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: none;
+    }
+    h2 {
+      color: #8a4f6b;
+      border-bottom: 2px solid #b6789a;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      font-size: 24px;
+    }
+
+    .skills span {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid #b6789a;
+      color: #2e2c31;
+      padding: 6px 14px;
+      margin: 5px;
+      border-radius: 4px;
+      font-size: 14px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .skills span:hover {
+      background: #b6789a;
+      color: #f4f2f5;
+    }
+
+    .card {
+      margin-bottom: 24px;
+      padding: 18px 22px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .card strong {
+      color: #8a4f6b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 0;
+      background: #f4f2f5;
+      color: #777;
+      margin-top: 60px;
+      font-size: 14px;
+      border-top: 1px solid #ddd;
+    }
+
+    @media (min-width: 600px) {
+      header h1 { font-size: 42px; }
+      .navbar a { font-size: 17px; margin: 0 18px; }
+    }
+
+    /* Стили для кнопки PDF */
+    #downloadPdf {
+      display: block;
+      margin: 30px auto;
+      padding: 10px 20px;
+      background: #b6789a;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    #downloadPdf:hover {
+      background: #8a4f6b;
+    }
+  </style>
+</head>
+<body>
+  <div id="profileContent">
+    <header>
+      <h1>Молжигитова А Ф</h1>
+      <img src="https://imgaz.staticbg.com/customers_avatars/20190705132726_786.jpg" alt="Фото">
+      <p class="subtitle">-</p>
+    </header>
+
+    <div class="navbar">
+      <a href="#about">Обо мне</a>
+      <a href="#skills">Навыки</a>
+      <a href="#projects">Проекты</a>
+      <a href="#education">Образование</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+
+    <div class="container">
+      <section id="about">
+        <h2>Обо мне</h2>
+        <p>Я — целеустремлённая быстро обучающаяся студентка, заинтересованная в развитии — как в теории, так и на практике. Умею работать в команде, отвечаю за свои задачи и довожу проекты до конца. Люблю учиться новому, готова брать ответственность и адаптироваться к задачам.</p>
+      </section>
+
+      <section id="skills">
+        <h2>Навыки</h2>
+        <div class="skills">
+          <span>HTML / CSS / JS</span>
+          <span>Работа с офисными/базовыми программами: текстовые редакторы, таблицы, презентации (Word / Excel / Google Docs).</span>
+          <span>Базовая программирование / Web</span>
+          <span>Командная работа</span>
+          <span>Ответственность и самоорганизация</span>
+          <span>Навыки компьютерной грамотности / базовая работа с компьютером / интернет ресурсами</span>
+          <span>Быстрая обучаемость, гибкость, готовность брать новое.</span>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Проекты</h2>
+        <div class="card">
+          <strong>Project: TravelHub</strong><br>
+          Онлайн‑платформа для поиска и бронирования поездок, маршрутов, билетов. <br>
+          <strong>Ссылка:</strong> https://ainuramm.github.io/repp1/
+        </div>
+        <div class="card">
+          <strong>Project: Vet‑клиника (запись)</strong><br>
+          Веб‑сервис для записи питомцев к ветеринару. <br>
+          <strong>Ссылка:</strong> https://ainuramm.github.io/vetclinic/
+        </div>
+      </section>
+
+      <section id="education">
+        <h2>Образование</h2>
+        <div class="card">
+          <strong>Astana International University</strong><br>
+          Специальность: Вычислительная техника и ПО — бакалавр, 2023‑2027
+        </div>
+      </section>
+
+      <section id="contacts">
+        <h2>Контакты</h2>
+        <p>Email: aiiii@gmail.com</p>
+        <p>Телефон: 8-800-555-35-35</p>
+        <p>GitHub: <a href="https://github.com/ainuramm" target="_blank">github.com/ainuramm</a></p>
+      </section>
+    </div>
+
+    <button id="downloadPdf">Скачать как PDF</button>
+
+    <footer>Ainura © 2025</footer>
+  </div>
+
+  <!-- Подключаем html2pdf.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+          integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+    document.getElementById('downloadPdf').addEventListener('click', () => {
+      const element = document.getElementById('profileContent');
+      html2pdf().from(element).set({
+        margin:       10,
+        filename:     'my_portfolio.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'pt', format: 'a4', orientation: 'portrait' }
+      }).save();
+    });
+
+    window.onload = () => {
+      const sections = document.querySelectorAll('section');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.2 });
+      sections.forEach(s => obs.observe(s));
+    };
+  </script>
+</body>
+</html>
